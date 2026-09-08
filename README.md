@@ -149,14 +149,14 @@ We thank for the code repository: [**DeepOD**](https://github.com/xuhongzuo/Deep
 ## Citation
 
 ```bibtex
-@misc{wu2026vaeinfstatisticallyinterpretablegenerative,
-  title={VAE-Inf: A Statistically Interpretable Generative Paradigm for Imbalanced Classification},
+@article{wu2026vaeinf,
+  title={{VAE}-Inf: A Statistically Interpretable Generative Paradigm for Imbalanced Classification},
   author={Hongfei Wu and Ruijian Han and Yancheng Yuan},
+  journal={Transactions on Machine Learning Research},
+  issn={2835-8856},
   year={2026},
-  eprint={2604.25334},
-  archivePrefix={arXiv},
-  primaryClass={cs.LG},
-  url={https://arxiv.org/abs/2604.25334}
+  url={https://openreview.net/forum?id=XSgjCi4iCf},
+  note={}
 }
 ```
 
