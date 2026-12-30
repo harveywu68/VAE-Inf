@@ -225,6 +225,7 @@ td small{display:block;font-size:11px;margin:0}
 #sections{padding:14px 21px 14px 8px;opacity:0;transform:translateX(-15px);visibility:hidden;transition:opacity .18s ease,transform .27s ease,visibility 0s .27s}
 #outline.open #sections{visibility:visible;opacity:1;transform:none;transition:opacity .26s ease .045s,transform .42s var(--ease)}
 #sections a{display:flex;align-items:center;height:var(--step);font-size:14px;color:#384459;text-decoration:none;white-space:nowrap}
+#sections a[href="#top"]{justify-content:center;font-weight:600;font-size:15px;color:#202d43}
 #sections a:hover,#sections a:focus-visible{color:var(--blue);text-decoration:underline}
 #sections a[aria-current]{color:var(--blue);font-weight:bold}
 @media(max-width:700px){
