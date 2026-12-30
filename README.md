@@ -1,8 +1,8 @@
 # VAE-Inf
 
-Official implementation of [**VAE-Inf: A Statistically Interpretable Generative Paradigm for Imbalanced Classification**](https://openreview.net/forum?id=XSgjCi4iCf), accepted by **Transactions on Machine Learning Research (TMLR)** in August 2026.
+[![Paper](https://img.shields.io/badge/Paper-b44738?style=flat-square)](https://openreview.net/pdf?id=XSgjCi4iCf) [![Project Website](https://img.shields.io/badge/Project%20Website-225b91?style=flat-square)](https://harveywu68.github.io/VAE-Inf/)
 
-[**Project Website**](https://harveywu68.github.io/VAE-Inf/)
+Official implementation of [**VAE-Inf: A Statistically Interpretable Generative Paradigm for Imbalanced Classification**](https://openreview.net/forum?id=XSgjCi4iCf), accepted by **Transactions on Machine Learning Research (TMLR)** in August 2026.
 
 ## Introduction
 
