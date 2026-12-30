@@ -2,6 +2,8 @@
 
 Official implementation of [**VAE-Inf: A Statistically Interpretable Generative Paradigm for Imbalanced Classification**](https://openreview.net/forum?id=XSgjCi4iCf), accepted by **Transactions on Machine Learning Research (TMLR)** in August 2026.
 
+[**Project Website**](https://harveywu68.github.io/VAE-Inf/)
+
 ## Introduction
 
 Imbalanced classification remains a pervasive challenge in machine learning, particularly when minority samples are too scarce to provide a robust discriminative boundary. In such extreme scenarios, conventional models often suffer from unstable decision boundaries and a lack of reliable error control. To bridge the gap between generative modeling and discriminative classification, we propose a two-stage framework **VAE-Inf** that integrates deep representation learning with statistically interpretable projection scoring and distribution-free calibration.
