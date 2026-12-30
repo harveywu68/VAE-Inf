@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAE-Inf · Imbalanced Classification | TMLR 2026</title>
+<link rel="stylesheet" href="style.css">
+<body id="top">
+<div id="outline" inert role="navigation" aria-label="On this page">
+<button type="button" aria-label="Section menu" aria-expanded="false" aria-controls="sections" id="outlineToggle"></button>
+<div id="sections" inert>
+<a href="#top"><span class="toc-num">00</span> VAE-Inf</a>
+<a href="#abstract"><span class="toc-num">01</span> Abstract</a>
+<a href="#method"><span class="toc-num">02</span> Method</a>
+<a href="#explore"><span class="toc-num">03</span> Demo</a>
+<a href="#results"><span class="toc-num">04</span> Results</a>
+<a href="#citation"><span class="toc-num">05</span> Citation</a>
+</div></div>
+<header><nav><a class="brand" href="#top"><svg width="38" height="34" viewBox="0 0 38 34" fill="none" stroke="currentColor" stroke-width="1.4"><g transform="rotate(-32 19 17)"><ellipse cx="19" cy="17" rx="18" ry="11"/><ellipse cx="19" cy="17" rx="13" ry="8"/><ellipse cx="19" cy="17" rx="8" ry="5"/></g><circle cx="31" cy="11" r="4" fill="#2854ac" stroke="none"/></svg>VAE-Inf</a>
+<a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#explore">Demo</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="kicker"><strong>TMLR</strong> September 2026</div>
+<h1>VAE-Inf</h1>
+<div class="subtitle">A Statistically Interpretable Generative Paradigm for Imbalanced Classification</div>
+<div class="authors"><a href="https://harveywu68.github.io/">Hongfei Wu</a>, <span>Ruijian Han</span>, <span>Yancheng Yuan</span></div>
+<div class="uni">The Hong Kong Polytechnic University</div>
+<div class="actions"><a href="https://openreview.net/pdf?id=XSgjCi4iCf">Paper PDF ↗</a><a href="https://github.com/harveywu68/VAE-Inf">Code ↗</a><a href="https://openreview.net/forum?id=XSgjCi4iCf">OpenReview ↗</a></div></div>
+<div class="art">
+<svg id="plot" viewBox="0 -14 560 485" aria-label="Interactive projection of a latent sample onto direction a">
+
+
+<g id="cloud" transform="translate(272 218) rotate(-23)"></g><g id="overlay"></g></svg>
+<label class="control">Direction <i>a</i> <input type="range" min="1" max="32" value="5" id="angle"><output id="deg"></output><b id="stat"></b></label>
+<small>2D example · Choose an orange draw or change the projection direction. <a href="#explore">Demo ↓</a></small>
+</div></div>
+<section id="abstract"><aside>01</aside><article><h2>Abstract</h2>
+<p>Imbalanced classification remains a pervasive challenge in machine learning, particularly when minority samples are too scarce to provide a robust discriminative boundary. In such extreme scenarios, conventional models often suffer from unstable decision boundaries and a lack of reliable error control. To bridge the gap between generative modeling and discriminative classification, we propose a two-stage framework <strong>VAE-Inf</strong> that integrates deep representation learning with statistically interpretable projection scoring and distribution-free calibration. </p><p>In the first stage, we adopt a one-class modeling perspective by training a variational autoencoder (VAE) exclusively on majority-class data to capture the underlying reference distribution. The resulting latent posteriors are aggregated via a Wasserstein barycenter to construct a global Gaussian reference model, providing a geometrically principled baseline for the majority class. In the second stage, we transform this generative foundation into a discriminative classifier by fine-tuning the encoder with limited minority samples. This is achieved through a novel distribution-aware loss that enforces probabilistic separation between classes based on variance-normalized projection statistics. </p><p>For inference, we aggregate the variance-normalized projection statistics into a scalar score that measures deviation from the learned majority reference. We then select the decision threshold using a distribution-free calibration procedure, yielding finite-sample Type-I error control under exchangeability without relying on restrictive parametric assumptions.</p><p>Extensive experiments on diverse real-world benchmarks demonstrate that our framework achieves competitive performance against other approaches. The code is available at: <a href="https://github.com/harveywu68/VAE-Inf">https://github.com/harveywu68/VAE-Inf</a>.</p>
+</article></section>
+<section id="method"><aside>02</aside><article><h2>Method</h2>
+<div class="pipeline">
+<div><h3>1. Pretraining</h3>Train a VAE on the majority class alone. The Wasserstein barycenter of the latent posteriors gives a Gaussian reference for this class.</div>
+<div><h3>2. Fine-tuning</h3>Keep the reference fixed and fine-tune the encoder on both classes. A statistical margin pushes minority samples away from the reference.</div>
+<div><h3>3. Inference</h3>Average the projection statistics to score each input. If the score exceeds the threshold set by held-out majority samples, predict the minority class.</div>
+</div>
+<button id="figureOpen" aria-label="Enlarge Figure 1" aria-haspopup="dialog"><img src="assets/framework.png" alt="VAE-Inf pretraining, encoder fine-tuning, and inference with a calibrated threshold"></button>
+<small>Figure 1 · Two training stages followed by inference. Click the figure to enlarge.</small>
+</article></section>
+<section id="explore"><aside>03</aside><article><h2>Demo</h2>
+<p>The encoder has completed both training stages, <strong>pretraining on majority-class samples</strong> and <strong>fine-tuning on both classes</strong>. In this example, it maps a test input to a two-dimensional Gaussian posterior. VAE-Inf scores the input against the majority reference. The same calculation works in higher dimensions.</p>
+<div class="encoder">
+<div class="enc-title"><h3>Encode one test sample</h3></div>
+<div class="flow">
+<div><strong>Input <i>x</i></strong><div id="features"></div><code id="inputVec"></code></div>
+<span>→</span><div><strong>Encoder</strong><svg viewBox="0 0 100 60" aria-label="Three input features connected to two latent dimensions"><path stroke="#8ba2cd" fill="none" d="M12 8L88 17L12 30L88 43L12 52L88 17M12 8L88 43"/><g fill="#2b509e"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="30" r="5"/><circle cx="12" cy="52" r="5"/><circle cx="88" cy="17" r="6"/><circle cx="88" cy="43" r="6"/></g></svg></div>
+<span>→</span><div><strong>Gaussian posterior</strong><code id="mu"></code><code>σ<sub>φ</sub>(x) = (0.25, 0.25)</code></div>
+<span>→</span><div><strong>Selected draw <i>z</i></strong><svg viewBox="0 0 114 62" id="drawPoint" aria-label="Latent draw in two dimensions"></svg><code id="latentVec"></code></div></div>
+<div class="reparam"><img class="eq" src="assets/math/eq9.svg" alt="z equals the encoder mean plus its standard deviation times standard normal noise, component by component"><code id="noise"></code></div>
+<small>This toy encoder maps three features to the two coordinates of the posterior mean, (x₁ + x₃)/2 and (x₂ − x₃)/2, with fixed standard deviations. The encoder produces one posterior for this input. We draw <i>K</i><sub>z</sub> latent vectors from it once and keep them fixed. Outlined values update as you interact.</small>
+</div>
+<div class="cal-figure projection-box">
+<div class="legend"><span>Majority reference</span><span>Posterior contour</span><span>Posterior draws</span><span>Projection onto <i>a</i></span></div>
+<div class="lab"><div class="latent-figure"><div id="mirror"></div><div class="parameters">
+<div><strong>Majority reference</strong>
+<img class="eq" src="assets/math/eq16.svg" alt="Gaussian reference with mean μref and covariance Σref">
+<img class="eq" src="assets/math/eq17.svg" alt="μref = (0.00, 0.00)ᵀ">
+<img class="eq" src="assets/math/eq18.svg" alt="Σref = diag(1.00, 0.36)"></div>
+<div><strong>Test input posterior</strong>
+<img class="eq" src="assets/math/eq13.svg" alt="qφ(z | x) = N(μφ(x), diag(σφ²(x)))">
+<img class="eq" src="assets/math/eq14.svg" alt="μφ(x) = (0.85, −0.95)ᵀ">
+<img class="eq" src="assets/math/eq15.svg" alt="diag(σφ²(x)) = 0.25² I₂"></div>
+</div></div><div class="panel">
+<h3>Inspect one projection</h3>
+<small>Pick an orange dot or use the sliders. The blue center marks the majority mean. The orange diamond marks the posterior mean for this input. The large orange dot marks the selected draw. The dashed line connects it to its projection.</small>
+<label>Latent draw <i>z</i> <output id="drawIndex" for="draw"></output><input type="range" min="1" max="100" value="1" id="draw"></label>
+<div class="coordinates"><b><i>z</i></b> = (<span class="component"><i>z</i><sub>1</sub></span>, <span class="component"><i>z</i><sub>2</sub></span>)<sup>⊤</sup> = <output id="coords" for="draw"></output></div>
+<label>Direction <i>a</i> <output id="theta" for="rotate"></output><input type="range" min="1" max="32" value="5" id="rotate"></label>
+<img class="eq" src="assets/math/eq8.svg" alt="a = (cos θ, sin θ)ᵀ">
+<small>Directions are ordered by angle. The plot is tilted 23° for display.</small>
+<button id="reset">Reset example ↺</button></div></div>
+
+<div class="numbers" id="numbers"><div>Squared projection<img class="eq" src="assets/math/eq1.svg" alt="d(z,a) = (aᵀz − aᵀμref)²"><b id="n1"></b></div><div>Projected variance<img class="eq" src="assets/math/eq2.svg" alt="v(a) = aᵀΣref a"><b id="n2"></b></div><div><span>Directional statistic<small>Selected <i>z</i> and <i>a</i></small></span><img class="eq" src="assets/math/eq3.svg" alt="T(z,a) = d(z,a) / (aᵀΣref a)"><b id="n3"></b></div><div class="mean-score"><span><strong>Mean score <i>S</i>(<i>x</i>)</strong><small><i>K</i><sub>z</sub> draws × <i>M</i> directions</small></span><img class="eq" src="assets/math/eq4.svg" alt="S(x) = sum of T(z,a) over M directions divided by M"><b id="n4"></b></div></div>
+<small class="formula-tip">Tap a formula to enlarge it.</small>
+</div>
+<div class="expectation">
+<strong>How the code estimates the expectation over <i>z</i> and <i>a</i></strong>
+<img class="eq" src="assets/math/eq10.svg" alt="The expectation of T over posterior draws and uniform directions is estimated by averaging over K_z draws and M directions.">
+<p>Equation (8) above averages over directions for one latent draw. The implementation uses <i>K</i><sub>z</sub> = 100 posterior draws and the same <i>M</i> = 32 projection directions for every draw. Switching the highlighted pair changes the displayed statistic while <i>S</i>(<i>x</i>) stays fixed.</p>
+</div>
+<h3>Calibrate the decision threshold</h3>
+<p>Each simulated majority input is scored using its own <i>K</i><sub>z</sub> draws and the same <i>M</i> directions. Sort these scores from lowest to highest. The target false positive rate determines which rank to use as the threshold.</p>
+<div class="equations"><img class="eq" src="assets/math/eq6.svg" alt="k = ceil((1 − δ)(ncal + 1))"><img class="eq" src="assets/math/eq7.svg" alt="τδ is the kth score if k ≤ ncal and infinity otherwise"></div>
+<p>Predict the minority class only when <i>S</i> exceeds the threshold. If the required rank exceeds the calibration set size, the threshold is infinite and no sample is flagged.</p>
+<div class="cal"><label>Target false positive rate δ <output id="rate"></output><input id="delta" type="range" min="1" max="25" value="10"></label>
+<label>Calibration size n <select id="size"><option>19</option><option>49</option><option selected>99</option></select></label></div>
+<small id="hint"></small>
+<div class="cal-figure">
+<svg id="calibrationPlot" viewBox="0 0 900 320" role="img" aria-label="Sorted synthetic majority scores and calibration threshold"></svg>
+<div class="numbers" id="decision" aria-live="polite"></div>
+</div>
+<small>The curve shows how many held-out majority samples have a score at or below each value on the horizontal axis. The black dashed line marks the threshold when finite. The orange line marks the test score, which is excluded from calibration.</small>
+<p>Under exchangeability of calibration scores and a future majority score, the marginal probability of a false positive is at most δ. An individual test split can exceed this rate.</p>
+</article></section>
+<section id="results"><aside>04</aside><article><h2>Experimental results</h2>
+<p>On Credit Card, VAE-Inf leads in AUC-PR and F1. Focal Loss leads on all three metrics at the original Backdoor and Census proportions. With the minority training share reduced to 0.20% and 0.21%, respectively, VAE-Inf leads on all three.</p>
+<label class="choose">Dataset <select id="dataset"><option value="2">Backdoor · 0.20%</option><option value="4">Census · 0.21%</option><option value="0">Credit Card · 0.17%</option><option value="5">TCGA-Full</option><option value="6">TCGA-Rare</option><option value="1">Backdoor · 2.44%</option><option value="3">Census · 6.20%</option></select></label>
+<div id="chart"></div><small id="note"></small>
+</article></section>
+<section id="citation"><aside>05</aside><article><h2>Citation</h2>
+<button id="copy">Copy BibTeX</button>
+<pre id="bib">@article{wu2026vaeinf,
+  title={{VAE}-Inf: A Statistically Interpretable Generative Paradigm for Imbalanced Classification},
+  author={Hongfei Wu and Ruijian Han and Yancheng Yuan},
+  journal={Transactions on Machine Learning Research},
+  issn={2835-8856},
+  year={2026},
+  url={https://openreview.net/forum?id=XSgjCi4iCf},
+  note={}
+}</pre>
+<a href="#top">Back to top ↑</a></article></section></main>
+<dialog id="figureView" aria-label="Figure 1, VAE-Inf framework">
+<form method="dialog"><strong>Figure 1 · VAE-Inf</strong><button type="button" id="zoomFigure">Zoom in</button><button autofocus>Close ×</button></form>
+<div class="figure-scroll"><img src="assets/framework.png" alt="Pretraining, fine-tuning and inference in VAE-Inf"></div>
+</dialog>
+<dialog id="enlarged" aria-label="Enlarged formula"><img alt=""><form method="dialog"><button>Close</button></form></dialog><script src="results.js"></script><script src="app.js"></script></body></html>
